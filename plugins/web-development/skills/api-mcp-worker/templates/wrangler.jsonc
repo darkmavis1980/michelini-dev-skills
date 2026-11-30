@@ -1,0 +1,41 @@
+/**
+ * Read-only public MCP server. Top-level config is DEV, `env.production` is PROD.
+ * Deploy: `npm run deploy` (dev) / `npm run deploy:prod`.
+ *
+ * TRAP: named environments do NOT inherit `vars`, `ratelimits` or other bindings. Repeat every
+ * one of them under `env.production`, or production runs without them.
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "example-mcp-server",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-30",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Dev points at the public production API (read-only, public content). To hit a local
+  // backend, put API_BASE_URL=http://localhost:3001 in .dev.vars (gitignored).
+  "vars": {
+    "API_BASE_URL": "https://example.com"
+  },
+  // "routes": [{ "pattern": "mcp-dev.example.com", "custom_domain": true }],
+
+  // Per-IP rate limit: 30 requests / 60 s. `namespace_id` is any positive integer unique across
+  // the account's Workers. It is not a dashboard resource: there is nothing to create.
+  "ratelimits": [
+    { "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+  ],
+
+  "env": {
+    "production": {
+      "name": "example-mcp-server-production",
+      "vars": {
+        "API_BASE_URL": "https://example.com"
+      },
+      // "routes": [{ "pattern": "mcp.example.com", "custom_domain": true }],
+      "ratelimits": [
+        { "name": "MCP_RATE_LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }
+      ]
+    }
+  }
+}
