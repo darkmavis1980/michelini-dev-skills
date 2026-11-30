@@ -1,0 +1,31 @@
+name: Bearer
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+
+jobs:
+  rule_check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Bearer
+        uses: bearer/bearer-action@v2
+        with:
+          severity: critical,high
+          # Trees that are never built, served or deployed. One reason per path:
+          #   assets/**   design hand-off material (prototypes, mockups), reference only.
+          # skip-path: 'assets/**'
+          #
+          # LAST RESORT. Prefer fixing, skip-path, or a `// bearer:disable <rule>` comment on its own
+          # line ABOVE the finding. A fingerprint is <hash of rule + file path>_<index of the
+          # occurrence in that file>, so a new finding earlier in the same file shifts the indexes
+          # and a suppression can move onto a different, real finding. One line per fingerprint:
+          #   <fingerprint>  <rule>  <file>  why it is safe
+          # exclude-fingerprint: ''
