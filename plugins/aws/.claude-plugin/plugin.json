@@ -1,7 +1,7 @@
 {
   "name": "aws",
-  "description": "Skills for setting up and checking AWS services used by small web apps (SES transactional email, private S3 buckets).",
-  "version": "0.2.0",
+  "description": "Set up and check AWS services for small web apps: SES transactional email (DKIM, MAIL FROM, DMARC, sandbox, least-privilege IAM, mailer, checks), private S3 buckets (setup, read-back checks, presigned uploads/downloads, least-privilege IAM) and PostgreSQL backups to S3 (checked dumps, write-only IAM, retention, scheduling, test restores).",
+  "version": "0.3.0",
   "author": {
     "name": "Alessio Michelini"
   },
@@ -14,6 +14,10 @@
     "iam",
     "s3",
     "bucket",
-    "presigned-urls"
+    "presigned-urls",
+    "postgres",
+    "backup",
+    "pg_dump",
+    "restore"
   ]
 }

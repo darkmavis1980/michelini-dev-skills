@@ -12,8 +12,8 @@
     {
       "name": "security",
       "source": "./plugins/security",
-      "description": "Security hardening and review skills for web apps and servers: nginx SPA security headers / CSP, and an outside-in production deployment audit.",
-      "version": "0.2.0",
+      "description": "Security hardening and review skills for web apps and servers: nginx SPA security headers / CSP, an outside-in production deployment audit, and Bearer SAST in GitHub Actions with suppressions that actually work and an audit of them.",
+      "version": "0.3.0",
       "category": "security",
       "keywords": [
         "security",
@@ -23,7 +23,10 @@
         "deployment",
         "audit",
         "cloudflare",
-        "tls"
+        "tls",
+        "bearer",
+        "sast",
+        "github-actions"
       ]
     },
     {
@@ -46,8 +49,8 @@
     {
       "name": "aws",
       "source": "./plugins/aws",
-      "description": "Set up and check AWS services for small web apps: SES transactional email (DKIM, MAIL FROM, DMARC, sandbox, least-privilege IAM, mailer, checks) and private S3 buckets (setup, read-back checks, presigned uploads/downloads, least-privilege IAM).",
-      "version": "0.2.0",
+      "description": "Set up and check AWS services for small web apps: SES transactional email (DKIM, MAIL FROM, DMARC, sandbox, least-privilege IAM, mailer, checks), private S3 buckets (setup, read-back checks, presigned uploads/downloads, least-privilege IAM) and PostgreSQL backups to S3 (checked dumps, write-only IAM, retention, scheduling, test restores).",
+      "version": "0.3.0",
       "category": "development",
       "keywords": [
         "aws",
@@ -58,14 +61,18 @@
         "iam",
         "s3",
         "bucket",
-        "presigned-urls"
+        "presigned-urls",
+        "postgres",
+        "backup",
+        "pg_dump",
+        "restore"
       ]
     },
     {
       "name": "web-development",
       "source": "./plugins/web-development",
-      "description": "Conventions and tools for full-stack TypeScript npm-workspaces monorepos (Express 5 + Kysely + Postgres, Vite/Next frontends) deployed to a VPS with PM2 + nginx: monorepo scaffolding, API conventions, env var sync check, release pipeline, deploys to a self-hosted server over Tailscale (Docker Compose), Markdown for agents (Accept: text/markdown negotiation), and an opt-in guard hook that blocks migrations and git commit/push.",
-      "version": "0.3.0",
+      "description": "Conventions and tools for full-stack TypeScript npm-workspaces monorepos (Express 5 + Kysely + Postgres, Vite/Next frontends) deployed to a VPS with PM2 + nginx: monorepo scaffolding, API conventions, env var sync check, release pipeline, deploys to a self-hosted server over Tailscale (Docker Compose), Markdown for agents (Accept: text/markdown negotiation), a read-only MCP server for the public API as a stateless Cloudflare Worker, and an opt-in guard hook that blocks migrations and git commit/push.",
+      "version": "0.4.0",
       "category": "development",
       "keywords": [
         "monorepo",
@@ -84,7 +91,10 @@
         "agents",
         "tailscale",
         "self-hosted",
-        "docker-compose"
+        "docker-compose",
+        "mcp",
+        "cloudflare-workers",
+        "model-context-protocol"
       ]
     }
   ]

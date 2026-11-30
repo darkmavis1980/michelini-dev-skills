@@ -1,7 +1,7 @@
 {
   "name": "security",
-  "description": "Security hardening and review skills for web apps and the servers that host them.",
-  "version": "0.2.0",
+  "description": "Security hardening and review skills for web apps and servers: nginx SPA security headers / CSP, an outside-in production deployment audit, and Bearer SAST in GitHub Actions with suppressions that actually work and an audit of them.",
+  "version": "0.3.0",
   "author": {
     "name": "Alessio Michelini"
   },
@@ -13,6 +13,9 @@
     "deployment",
     "audit",
     "cloudflare",
-    "tls"
+    "tls",
+    "bearer",
+    "sast",
+    "github-actions"
   ]
 }
