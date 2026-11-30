@@ -45,7 +45,7 @@ raw = sys.stdin.read().strip()
 data = json.loads(raw) if raw else {}
 rows = [(sev, f) for sev, fs in data.items() for f in fs]
 for sev, f in rows:
-    print(f"{sev.upper():8} {f[\"id\"]}\n         {f[\"filename\"]}:{f[\"line_number\"]}  {f[\"code_extract\"].strip()[:100]}\n         fingerprint {f[\"fingerprint\"]}")
+    print("%-8s %s\n         %s:%s  %s\n         fingerprint %s" % (sev.upper(), f["id"], f["filename"], f["line_number"], f["code_extract"].strip()[:100], f["fingerprint"]))
 print(f"\n{len(rows)} finding(s) CI would report")
 sys.exit(1 if rows else 0)'
   exit $?
@@ -63,13 +63,13 @@ for fp in excluded:
     f = by_fp.get(fp)
     if not f:
         stale.append(fp); continue
-    print(f"hides  {fp}\n       {f[\"id\"]}  {f[\"filename\"]}:{f[\"line_number\"]}  {f[\"code_extract\"].strip()[:100]}")
+    print("hides  %s\n       %s  %s:%s  %s" % (fp, f["id"], f["filename"], f["line_number"], f["code_extract"].strip()[:100]))
 for fp in stale:
     print(f"STALE  {fp}  matches no current finding: remove it from exclude-fingerprint")
 rest = [f for fp, f in by_fp.items() if fp not in excluded]
 print(f"\n{len(excluded) - len(stale)} fingerprint(s) in use, {len(stale)} stale, {len(rest)} finding(s) not covered by the list")
 for f in rest:
-    print(f"  open  {f[\"id\"]}  {f[\"filename\"]}:{f[\"line_number\"]}  ({f[\"fingerprint\"]})")'
+    print("  open  %s  %s:%s  (%s)" % (f["id"], f["filename"], f["line_number"], f["fingerprint"]))'
 
 echo "→ trailing bearer:disable comments (JS/TS apply these to the NEXT line, so they rarely do what was meant)"
 ( cd "$REPO" && grep -rnE '[^[:space:]].*//[[:space:]]*bearer:disable' \
