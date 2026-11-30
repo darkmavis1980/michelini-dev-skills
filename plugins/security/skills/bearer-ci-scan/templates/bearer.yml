@@ -23,9 +23,10 @@ jobs:
           #   assets/**   design hand-off material (prototypes, mockups), reference only.
           # skip-path: 'assets/**'
           #
-          # LAST RESORT. Prefer fixing, skip-path, or a `// bearer:disable <rule>` comment on its own
-          # line ABOVE the finding. A fingerprint is <hash of rule + file path>_<index of the
+          # BACKUP for `// bearer:disable <rule>` comments (on their own line ABOVE the finding),
+          # which have often failed in CI. A fingerprint is <hash of rule + file path>_<index of the
           # occurrence in that file>, so a new finding earlier in the same file shifts the indexes
-          # and a suppression can move onto a different, real finding. One line per fingerprint:
+          # and an entry can move onto a different, real finding: run bearer-scan.sh --audit after
+          # changing a file that has one. One line per fingerprint:
           #   <fingerprint>  <rule>  <file>  why it is safe
           # exclude-fingerprint: ''

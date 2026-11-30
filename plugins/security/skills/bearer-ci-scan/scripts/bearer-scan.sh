@@ -1,15 +1,18 @@
 #!/usr/bin/env bash
 # Runs Bearer locally in Docker with the same settings as the repo's GitHub workflow, or audits
-# the suppressions. Read-only: the repo is mounted read-only and nothing is written.
+# the suppressions. Read-only: the repo is mounted read-only; --audit writes only a temporary
+# copy, removed afterwards.
 #
 #   bearer-scan.sh [repo-dir] [--workflow .github/workflows/bearer.yml] [--audit] [--image tag]
 #
 # Default mode: scan with the workflow's severity, skip-path and exclude-fingerprint, so you see
 # what CI will see. Exit 1 if there are findings.
 #
-# --audit: scan WITHOUT the fingerprint list and report, for each excluded fingerprint, which
-# finding it hides right now (rule, file:line, code), so you can check it is still the one the
-# comment says. It also lists stale fingerprints (they hide nothing, so remove them) and trailing
+# --audit: scan WITHOUT the fingerprint list, twice: once as the code is, and once on a temporary
+# copy with every `bearer:disable` comment switched off (same line numbers, so the same
+# fingerprints). For each excluded fingerprint it shows the finding it hides right now (rule,
+# file:line, code) and whether a comment covers that finding too, or only the fingerprint does.
+# It lists stale fingerprints (they hide nothing at all), findings nothing covers, and trailing
 # `// bearer:disable` comments (in JS/TS these apply to the NEXT line, not their own).
 #
 # Needs docker and python3.
@@ -32,8 +35,8 @@ SKIP_ALL="${SKIP:+$SKIP,}**/node_modules/**,**/dist/**,**/.next/**,**/build/**"
 [ -f "$WF" ] && echo "workflow: ${WF#$REPO/}" || echo "no workflow at ${WF#$REPO/}: using defaults"
 echo "severity: $SEVERITY | skip-path: ${SKIP:-none} | excluded fingerprints: $( [ -n "$EXCLUDE" ] && echo "$EXCLUDE" | tr ',' '\n' | grep -c . || echo 0)"
 
-scan() { # $1 = extra args; prints JSON
-  docker run --rm -v "$REPO":/scan:ro -w /scan "$IMAGE" scan /scan --quiet --hide-progress-bar \
+scan() { # $1 = extra args, $2 = directory (default: the repo); prints JSON
+  docker run --rm -v "${2:-$REPO}":/scan:ro -w /scan "$IMAGE" scan /scan --quiet --hide-progress-bar \
     --severity "$SEVERITY" --skip-path "$SKIP_ALL" --format json --exit-code 0 $1 2>/dev/null
 }
 
@@ -51,25 +54,44 @@ sys.exit(1 if rows else 0)'
   exit $?
 fi
 
-echo "→ audit: scanning without the fingerprint list"
-scan "" | EXCLUDE="$EXCLUDE" python3 -c '
+echo "→ audit: scanning without the fingerprint list, with and without bearer:disable comments"
+command -v rsync >/dev/null || { echo "--audit needs rsync" >&2; exit 2; }
+COPY=$(mktemp -d); trap 'rm -rf "$COPY"' EXIT
+rsync -a --exclude node_modules --exclude .git --exclude dist --exclude .next --exclude build "$REPO"/ "$COPY"/
+# Same length and line numbers, so fingerprints stay identical; only the directive stops matching.
+grep -rlI 'bearer:disable' "$COPY" 2>/dev/null | while IFS= read -r f; do
+  sed -i.bak 's/bearer:disable/bearer-off-for-audit/g' "$f" && rm -f "$f.bak"
+done
+scan "" > "$COPY/.with-comments.json"
+scan "" "$COPY" > "$COPY/.without-comments.json"
+EXCLUDE="$EXCLUDE" python3 - "$COPY/.with-comments.json" "$COPY/.without-comments.json" <<'PY'
 import sys, json, os
-raw = sys.stdin.read().strip()
-data = json.loads(raw) if raw else {}
-by_fp = {f["fingerprint"]: f for fs in data.values() for f in fs}
+def load(p):
+    raw = open(p).read().strip()
+    data = json.loads(raw) if raw else {}
+    return {f["fingerprint"]: f for fs in data.values() for f in fs}
+left, everything = load(sys.argv[1]), load(sys.argv[2])
 excluded = [x for x in os.environ.get("EXCLUDE", "").split(",") if x]
-stale = []
+def where(f):
+    return "%s  %s:%s  %s" % (f["id"], f["filename"], f["line_number"], f["code_extract"].strip()[:90])
+stale = 0
 for fp in excluded:
-    f = by_fp.get(fp)
+    f = everything.get(fp)
     if not f:
-        stale.append(fp); continue
-    print("hides  %s\n       %s  %s:%s  %s" % (fp, f["id"], f["filename"], f["line_number"], f["code_extract"].strip()[:100]))
-for fp in stale:
-    print(f"STALE  {fp}  matches no current finding: remove it from exclude-fingerprint")
-rest = [f for fp, f in by_fp.items() if fp not in excluded]
-print(f"\n{len(excluded) - len(stale)} fingerprint(s) in use, {len(stale)} stale, {len(rest)} finding(s) not covered by the list")
-for f in rest:
-    print("  open  %s  %s:%s  (%s)" % (f["id"], f["filename"], f["line_number"], f["fingerprint"]))'
+        stale += 1
+        print("STALE  %s  matches no finding at all: remove it from exclude-fingerprint" % fp)
+        continue
+    how = "only this fingerprint covers it" if fp in left else "a bearer:disable comment covers it too"
+    print("hides  %s  (%s)\n       %s" % (fp, how, where(f)))
+open_ = [f for fp, f in left.items() if fp not in excluded]
+commented_only = [f for fp, f in everything.items() if fp not in left and fp not in excluded]
+print("\n%d fingerprint(s), %d stale; %d finding(s) covered only by a comment; %d finding(s) not covered at all"
+      % (len(excluded), stale, len(commented_only), len(open_)))
+for f in commented_only:
+    print("  comment only  %s  (%s)" % (where(f), f["fingerprint"]))
+for f in open_:
+    print("  OPEN          %s  (%s)" % (where(f), f["fingerprint"]))
+PY
 
 echo "→ trailing bearer:disable comments (JS/TS apply these to the NEXT line, so they rarely do what was meant)"
 ( cd "$REPO" && grep -rnE '[^[:space:]].*//[[:space:]]*bearer:disable' \
