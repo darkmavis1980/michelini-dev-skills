@@ -12,8 +12,8 @@
     {
       "name": "security",
       "source": "./plugins/security",
-      "description": "Security hardening and review skills for web apps and servers: nginx SPA security headers / CSP, an outside-in production deployment audit, and Bearer SAST in GitHub Actions with tested suppressions (comment above the line, fingerprint backup) and an audit of them.",
-      "version": "0.3.1",
+      "description": "Security hardening and review skills for web apps and servers: nginx SPA security headers / CSP, an outside-in production deployment audit, Bearer SAST in GitHub Actions with tested suppressions (comment above the line, fingerprint backup) and an audit of them, and two-factor login with an authenticator app (TOTP, recovery codes, attempt limits) with tested TypeScript templates.",
+      "version": "0.4.0",
       "category": "security",
       "keywords": [
         "security",
@@ -26,7 +26,11 @@
         "tls",
         "bearer",
         "sast",
-        "github-actions"
+        "github-actions",
+        "2fa",
+        "totp",
+        "authentication",
+        "rate-limiting"
       ]
     },
     {
