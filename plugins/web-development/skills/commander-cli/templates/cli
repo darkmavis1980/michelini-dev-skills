@@ -1,0 +1,5 @@
+#!/bin/sh
+# Starts bin/cli.ts. POSIX sh, because Alpine images have no bash.
+# Run from the app folder: that's where .env is, and where node looks for tsx.
+cd "$(dirname "$0")/.." || exit 1
+exec node --env-file-if-exists=.env --import tsx bin/cli.ts "$@"

@@ -15,6 +15,7 @@ apps/server/
   src/services/*.ts       # business logic + every DB query
   src/middleware/*.ts     # auth, csrf, rateLimit
   src/database/           # connection.ts, types.ts, migrator.ts, migrate-cli.ts, create-migration.ts
+  bin/cli, bin/cli.ts     # admin commands, if any: see the commander-cli skill
   migrations/             # YYYYMMDDhhmmss_snake_case.ts with up/down
   tests/                  # mirrors src/: tests/services/foo.test.ts
 ```

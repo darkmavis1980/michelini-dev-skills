@@ -76,8 +76,8 @@
     {
       "name": "web-development",
       "source": "./plugins/web-development",
-      "description": "Conventions and tools for full-stack TypeScript npm-workspaces monorepos (Express 5 + Kysely + Postgres, Vite/Next frontends) deployed to a VPS with PM2 + nginx: monorepo scaffolding, API conventions, env var sync check, release pipeline, deploys to a self-hosted server over Tailscale (Docker Compose), Markdown for agents (Accept: text/markdown negotiation), a read-only MCP server for the public API as a stateless Cloudflare Worker, and an opt-in guard hook that blocks migrations and git commit/push.",
-      "version": "0.4.0",
+      "description": "Conventions and tools for full-stack TypeScript npm-workspaces monorepos (Express 5 + Kysely + Postgres, Vite/Next frontends) deployed to a VPS with PM2 + nginx: monorepo scaffolding, API conventions, admin CLIs with commander, env var sync check, release pipeline, deploys to a self-hosted server over Tailscale (Docker Compose), Markdown for agents (Accept: text/markdown negotiation), a read-only MCP server for the public API as a stateless Cloudflare Worker, and an opt-in guard hook that blocks migrations and git commit/push.",
+      "version": "0.5.0",
       "category": "development",
       "keywords": [
         "monorepo",
@@ -99,7 +99,9 @@
         "docker-compose",
         "mcp",
         "cloudflare-workers",
-        "model-context-protocol"
+        "model-context-protocol",
+        "cli",
+        "commander"
       ]
     }
   ]
