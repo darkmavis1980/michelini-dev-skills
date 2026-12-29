@@ -43,7 +43,7 @@ Say if the repo holds only a sample config: the live file can be different.
 | SPA or static files from nginx: CSP and headers | `nginx-spa-security-headers` |
 | Floods on pages, HTTP/2 Rapid Reset | `nginx-rate-limiting` |
 | Code scanning in CI | `bearer-ci-scan` |
-| Two-factor login for an app with its own passwords | `totp-two-factor` |
+| Two-factor login for an app with its own passwords: add or review | `totp-two-factor` |
 | The live site, from the outside | `deployment-audit` |
 
 After several fixes, check that **only one layer sends headers for each URL**. Two CSP headers both apply.

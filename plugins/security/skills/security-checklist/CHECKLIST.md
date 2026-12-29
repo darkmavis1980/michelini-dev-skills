@@ -15,6 +15,8 @@ What the scan can't decide. Skip the sections for parts the project doesn't have
 - [ ] Cookie-authenticated POST/PUT/PATCH/DELETE routes have CSRF protection (`SameSite` plus an `Origin` check or a token)
 - [ ] Passwords hashed with argon2, scrypt or bcrypt
 - [ ] Strict limits on login, reset and invite routes
+- [ ] 2FA codes work once: the last accepted time step is stored and checked in the same conditional `UPDATE`; recovery codes are removed as they are checked (see `totp-two-factor`)
+- [ ] Wrong 2FA codes count towards a limit per account, and the right password alone doesn't reset it
 - [ ] The same answer for "wrong password" and "no such user"
 - [ ] Admin routes check the role on the server, not only in the UI
 - [ ] Each read or write by id checks that the user may touch **that** record
