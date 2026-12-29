@@ -6,12 +6,16 @@ Security hardening skills for web apps and the servers that host them.
 
 | Skill | What it does |
 | --- | --- |
+| `security-checklist` | **Start here.** Scans a repo (`scripts/scan.sh`, read-only) for its stack and the protections it has or lacks, adds a manual checklist for what a scan can't decide, and names the skill that fixes each gap. |
+| `express-hardening` | Adds helmet as the first middleware, with HSTS limited to the host, and checks `trust proxy`, rate limits, CORS and the listen address. |
+| `nextjs-security-headers` | Adds a CSP and the standard headers through `headers()` in `next.config`, keeps SSG/ISR working, explains the static CSP / nonce trade-off, and checks a production build. |
+| `nginx-rate-limiting` | Adds a per-visitor `limit_req` rule that doesn't count static files. `scripts/test-limit.sh` proves it in Docker with stand-in backends. Covers the dry-run rollout and HTTP/2 Rapid Reset. |
 | `nginx-spa-security-headers` | Adds CSP, X-Frame-Options, nosniff, Referrer-Policy and HSTS to SPAs/static sites served by nginx, deriving the CSP from what the build actually loads. Includes scripts to audit a build, `nginx -t` a config in Docker, and check headers on live paths. |
 | `deployment-audit` | Audits a live site from the outside with read-only requests (TLS, redirect, headers, exposed `.git` / `.env` / source maps, directory listing, cookies, CORS, protected routes, CDN caching, Cloudflare implications), then reviews the repo's deployment files and writes a dated report. `scripts/probe.sh` does the probing and never prints the content of an exposed file. |
 | `bearer-ci-scan` | Adds Bearer SAST to GitHub Actions and suppresses false positives in ways that were tested to work: `skip-path`, a `bearer:disable` comment on its own line above the finding, and `exclude-fingerprint` as a backup. Trailing comments suppress the next line, `.bearer/ignore.json` is read by nothing, and fingerprint indexes shift when findings are added. `scripts/bearer-scan.sh` runs the CI scan locally in Docker; `--audit` shows what each excluded fingerprint hides now and whether a comment covers it too, finds stale ones and flags trailing comments. |
 | `totp-two-factor` | Adds optional two-factor login with an authenticator app to an app with its own passwords: QR setup, 10 one-time recovery codes, a limit on attempts per account (in memory or in Postgres), signing out other sessions, and a command for people locked out. `SKILL.md` has the decisions and the rules that are easy to get wrong; `templates/` has TypeScript for Express 5, Kysely and Postgres with no TOTP dependency; `REFERENCE.md` has the endpoints, client behaviour and test list. |
 
-Requires `bash`, `curl` and `openssl`; Docker for the nginx syntax check; `dig` and `python3` (optional) for the deployment audit's CDN detection; Docker and `python3` for the Bearer scan.
+Requires `bash`, `curl` and `openssl`; Docker for the nginx syntax check and the rate-limit test; `dig` and `python3` (optional) for the deployment audit's CDN detection; Docker and `python3` for the Bearer scan.
 
 ## Install
 

@@ -69,5 +69,7 @@ Then list "What holds up" and "Not covered". In the chat, summarise the findings
 
 ## Related
 
-- Missing CSP or other headers on static pages: the `nginx-spa-security-headers` skill in this plugin builds the snippet from the build's real needs.
+- Missing CSP or other headers: `nginx-spa-security-headers` for static files from nginx, `nextjs-security-headers` for Next.js pages, `express-hardening` for an Express API.
+- No request limit on pages, or HTTP/2 in use: `nginx-rate-limiting`.
+- What is missing in the code, before the site is live: `security-checklist`.
 - Code-level issues: `/security-review` covers the code diff. This skill covers the running deployment.

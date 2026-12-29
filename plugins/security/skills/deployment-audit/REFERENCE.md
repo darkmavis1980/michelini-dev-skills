@@ -10,14 +10,20 @@ Severities are a starting point. Raise or lower them for the app: an exposed `.e
 | Certificate expires in under 14 days | Renewal is probably broken | `sudo certbot renew --dry-run`, `systemctl list-timers \| grep certbot` |
 | The issuer is a CDN (Google Trust Services, Cloudflare, Amazon) | The edge certificate. The origin's own certificate isn't visible from outside | Check the origin certificate and the CDN's origin TLS mode (below) |
 
+## HTTP/2 and Rapid Reset (CVE-2023-44487)
+
+The probe reports whether the host offers HTTP/2. Without it, the attack can't start. With a CDN, the CDN takes it. With nginx, 1.25.3 and later detect misbehaving HTTP/2 clients. Details and the settings to keep: the `nginx-rate-limiting` skill. Check each subdomain, because they can sit behind different servers.
+
 ## Redirect
+
+- **`www` and the apex both answer 200:** two copies of the site. Certbot often leaves both names on its HTTPS block. Give the second name its own HTTPS server block that only returns a 301.
 
 - **Plain HTTP answers 200:** add a port-80 server block that only returns `301 https://$host$request_uri`. Behind Cloudflare, "Always Use HTTPS" also works.
 - **302 / 307:** use 301 or 308, so browsers and search engines remember the redirect.
 
 ## Security headers
 
-- **Missing on pages:** clickjacking and no CSP as a second line of defence. Use the `nginx-spa-security-headers` skill. For server-rendered apps, the framework's middleware (helmet for Express, `headers()` in Next.js) works too.
+- **Missing on pages:** clickjacking and no CSP as a second line of defence. Use the `nginx-spa-security-headers` skill for static files, `nextjs-security-headers` for Next.js pages and `express-hardening` (helmet) for Express.
 - **Missing on assets only:** lower risk. `nosniff` matters most there. Usually a location with its own `add_header` (such as `Cache-Control`) that doesn't include the snippet.
 - **CDN-cached copy lacks headers, origin has them:** the CDN cached the file before the headers were added. Purge the cache, or wait for the next build if file names are hashed.
 - **CSP with `'unsafe-inline'` / `'unsafe-eval'` in `script-src`:** this removes most of the CSP's protection against XSS. Find the inline script or `eval` user. A hash or nonce can replace `'unsafe-inline'`.

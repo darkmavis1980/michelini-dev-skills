@@ -99,6 +99,12 @@ else
   fail "could not read the certificate"
 fi
 
+if echo | openssl s_client -alpn h2,http/1.1 -connect "$HOST:$PORT" -servername "$HOST" 2>/dev/null | grep -q 'ALPN protocol: h2'; then
+  info "HTTP/2 offered: check the Rapid Reset notes in REFERENCE.md"
+else
+  info "HTTP/2 not offered (HTTP/2 Rapid Reset can't start here)"
+fi
+
 # ── HTTP → HTTPS ─────────────────────────────────────────────────────────────────────────────
 section "HTTP to HTTPS"
 if [ "$PORT" != 443 ]; then info "non-standard port $PORT: HTTP redirect not checked"; else
@@ -111,6 +117,17 @@ case $STATUS in
   000) info "port 80 not reachable" ;;
   *) fail "plain HTTP answers $STATUS without redirecting to HTTPS" ;;
 esac
+fi
+
+# The other name (www or apex) should redirect, not serve a second copy.
+case $HOST in www.*) OTHER=${HOST#www.} ;; *) OTHER=www.$HOST ;; esac
+if [ "$PORT" = 443 ] && [ -n "$(dig +short "$OTHER" 2>/dev/null)" ]; then
+  other_status=$(curl -sS -m 15 -A "$UA" -o /dev/null -w '%{http_code}' "https://$OTHER/" 2>/dev/null) || other_status=000
+  case $other_status in
+    301|308) pass "https://$OTHER redirects ($other_status)" ;;
+    200) warn "https://$OTHER also serves the site (200): redirect it to one name" ;;
+    *) info "https://$OTHER answers $other_status" ;;
+  esac
 fi
 
 # ── Security headers ─────────────────────────────────────────────────────────────────────────
