@@ -1,7 +1,7 @@
 {
   "name": "security",
   "description": "Security hardening and review skills for web apps and servers: a general checklist that scans a repo and points to the right skill, Express hardening (helmet, rate limits, trust proxy), Next.js security headers / CSP, nginx SPA security headers / CSP, nginx rate limiting (with HTTP/2 Rapid Reset checks), an outside-in production deployment audit, Bearer SAST in GitHub Actions with tested suppressions and an audit of them, and two-factor login with an authenticator app (TOTP, recovery codes, attempt limits) with tested TypeScript templates.",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": {
     "name": "Alessio Michelini"
   },

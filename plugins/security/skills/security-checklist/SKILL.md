@@ -1,6 +1,6 @@
 ---
 name: security-checklist
-description: General security checklist for a web app or monorepo. Detects the stack (Express, Next.js, Vite/SPA, nginx, Docker, Cloudflare Workers, GitHub Actions), reports which protections are present or missing (helmet, CSP, rate limits, trust proxy, committed .env files, SAST and so on), and points to the skill that fixes each gap. Use when starting or launching a project, or when the user asks "what security are we missing", "security checklist", "did we add everything", "harden this app", or doesn't know which security skill they need.
+description: General security checklist for a web app or monorepo. Detects the stack (Express, Next.js, Vite/SPA, nginx, Docker, Cloudflare Workers, GitHub Actions), reports which protections are present or missing (helmet, CSP, rate limits, trust proxy, error messages that leak internals, open listen addresses, committed .env files, SAST and so on), and points to the skill that fixes each gap. Use when starting or launching a project, or when the user asks "what security are we missing", "security checklist", "did we add everything", "harden this app", or doesn't know which security skill they need.
 ---
 
 # Security checklist
@@ -38,7 +38,7 @@ Say if the repo holds only a sample config: the live file can be different.
 
 | Gap | Skill |
 | --- | --- |
-| Express: helmet, trust proxy, API limits, CORS, listen address | `express-hardening` |
+| Express: helmet, trust proxy, API limits, CORS, listen address, error messages, upload errors | `express-hardening` |
 | Next.js: CSP and headers on pages | `nextjs-security-headers` |
 | SPA or static files from nginx: CSP and headers | `nginx-spa-security-headers` |
 | Floods on pages, HTTP/2 Rapid Reset | `nginx-rate-limiting` |

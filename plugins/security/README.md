@@ -7,7 +7,7 @@ Security hardening skills for web apps and the servers that host them.
 | Skill | What it does |
 | --- | --- |
 | `security-checklist` | **Start here.** Scans a repo (`scripts/scan.sh`, read-only) for its stack and the protections it has or lacks, adds a manual checklist for what a scan can't decide, and names the skill that fixes each gap. |
-| `express-hardening` | Adds helmet as the first middleware, with HSTS limited to the host, and checks `trust proxy`, rate limits, CORS and the listen address. |
+| `express-hardening` | Adds helmet as the first middleware, with HSTS limited to the host, and checks `trust proxy`, rate limits, CORS, the listen address and error messages that leak internals. |
 | `nextjs-security-headers` | Adds a CSP and the standard headers through `headers()` in `next.config`, keeps SSG/ISR working, explains the static CSP / nonce trade-off, and checks a production build. |
 | `nginx-rate-limiting` | Adds a per-visitor `limit_req` rule that doesn't count static files. `scripts/test-limit.sh` proves it in Docker with stand-in backends. Covers the dry-run rollout and HTTP/2 Rapid Reset. |
 | `nginx-spa-security-headers` | Adds CSP, X-Frame-Options, nosniff, Referrer-Policy and HSTS to SPAs/static sites served by nginx, deriving the CSP from what the build actually loads. Includes scripts to audit a build, `nginx -t` a config in Docker, and check headers on live paths. |

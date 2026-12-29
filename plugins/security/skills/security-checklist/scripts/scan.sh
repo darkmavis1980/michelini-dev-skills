@@ -21,6 +21,12 @@ has() {
     [ -f "$f" ] && grep -vE '^[[:space:]]*(//|#|\*)' "$f" | grep -qE "$2" && { echo "$f"; break; }
   done | grep -q .
 }
+# which_files <file-regex> <content-regex>: up to 5 non-test files with a matching line that isn't a comment
+which_files() {
+  files "$1" | grep -vE "$NOTEST" | while IFS= read -r f; do
+    [ -f "$f" ] && grep -vE '^[[:space:]]*(//|#|\*)' "$f" | grep -qE "$2" && echo "$f"
+  done | head -5 | tr '\n' ' '
+}
 under() { [ "$1" = . ] && echo "^" || echo "^$(echo "$1" | sed 's/[.[\*^$()+?{|]/\\&/g')/"; }
 dep() { grep -qE "\"$2\"[[:space:]]*:" "$1"; }
 SRC='.*\.(ts|tsx|js|mjs|cjs)$'
@@ -42,6 +48,16 @@ while IFS= read -r pkg; do
     else check "trust proxy is not set: needed behind nginx or a CDN"; fi
     has "$in$SRC" 'origin: *true' && check "CORS with origin: true allows every site"
     has "$in$SRC" "\.listen\([^,]+, *(['\"](127\.0\.0\.1|localhost)|[A-Za-z_.]*(HOST|host))|\.listen\(\{.*host" || check "listen() seems to use every network interface: use 127.0.0.1 behind a local proxy, or firewall the port"
+    # One-line matches only: a response object spread over several lines needs a manual look.
+    stack=$(which_files "$in$SRC" '(json|send|end)\(.*\.stack\b')
+    [ -n "$stack" ] && missing "stack traces sent in responses: $stack"
+    leak=$(which_files "$in$SRC" '(json|send|end)\(.*\b(e|err|error)\.message\b')
+    if [ -n "$leak" ]; then check "error messages sent in responses: 5xx must be generic, with details only in the log: $leak"
+    else check "no error message seen in responses: confirm that a global error handler hides 5xx details"; fi
+    if dep "$pkg" multer; then
+      if has "$in$SRC" 'MulterError|LIMIT_FILE_SIZE'; then ok "upload limit errors are handled"
+      else check "multer errors carry no status: a file that is too large becomes a 500 instead of a 413"; fi
+    fi
   fi
   if dep "$pkg" next; then
     found=1; echo; echo "## Next.js: $dir   (skill: nextjs-security-headers)"
