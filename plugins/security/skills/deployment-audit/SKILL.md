@@ -71,5 +71,6 @@ Then list "What holds up" and "Not covered". In the chat, summarise the findings
 
 - Missing CSP or other headers: `nginx-spa-security-headers` for static files from nginx, `nextjs-security-headers` for Next.js pages, `express-hardening` for an Express API.
 - No request limit on pages, or HTTP/2 in use: `nginx-rate-limiting`.
+- Request smuggling between the proxy and the app: `request-smuggling` tests a local copy. This audit never sends such probes.
 - What is missing in the code, before the site is live: `security-checklist`.
 - Code-level issues: `/security-review` covers the code diff. This skill covers the running deployment.

@@ -46,6 +46,13 @@ What the scan can't decide. Skip the sections for parts the project doesn't have
 - [ ] Limits use the visitor's address, not the proxy's
 - [ ] HTTP/2 Rapid Reset: checked on every host
 
+## Request smuggling
+
+- [ ] nginx is 1.21.1 or later (or patched by the distribution), and the Node HTTP parser is strict
+- [ ] `Upgrade` headers are forwarded only on WebSocket paths, and only for `websocket`
+- [ ] The app checks sign-in itself: no rule exists only in the proxy
+- [ ] The proxy and backend pair was tested on a **local copy**, never with probes on the live site
+
 ## Secrets and dependencies
 
 - [ ] No secrets in git, in client bundles (`NEXT_PUBLIC_*`, `VITE_*`) or in logs

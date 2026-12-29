@@ -77,6 +77,9 @@ while IFS= read -r conf; do
   body=$(grep -vE '^[[:space:]]*#' "$conf")
   if echo "$body" | grep -qE 'limit_req +zone'; then ok "limit_req is used"
   elif echo "$body" | grep -q proxy_pass; then missing "no request limit (skill: nginx-rate-limiting)"; fi
+  if echo "$body" | grep -qiE 'proxy_set_header +Connection +"?upgrade'; then
+    check "every request is forwarded as an upgrade: keep this only for WebSocket paths (skill: request-smuggling)"
+  fi
   if echo "$body" | grep -qE 'server_tokens +off'; then ok "server_tokens off"; else missing "server_tokens off: the nginx version is public"; fi
   if echo "$body" | grep -qE '^[[:space:]]*(root|alias) '; then
     if echo "$body" | grep -qE 'Content-Security-Policy|include .*header'; then ok "static files have a headers include or a CSP"
@@ -85,6 +88,8 @@ while IFS= read -r conf; do
 done < <(files '\.conf$')
 
 echo; echo "## Repo"
+lenient=$(which_files '(^|/)(package\.json|Dockerfile[^/]*|[^/]*\.(ts|js|mjs|cjs|sh|ya?ml|service))$' 'insecureHTTPParser: *true|--insecure-http-parser')
+[ -n "$lenient" ] && missing "strict HTTP parsing is switched off, which allows request smuggling (skill: request-smuggling): $lenient"
 envs=$(files '(^|/)\.env(\.[^/]*)?$' | grep -vE '\.(sample|example|template|dist)$')
 if [ -n "$envs" ]; then
   echo "$envs" | while IFS= read -r e; do check "$e is not ignored by git: make sure it holds no real secret"; done

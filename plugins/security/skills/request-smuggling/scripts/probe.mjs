@@ -118,12 +118,8 @@ for (const path of paths) {
   for (const [name, build] of Object.entries(probes)) {
     const r = await run(80, build(path));
     if (r.smuggled) bad++;
-    console.log(
-      `${r.smuggled ? 'SMUGGLED' : 'OK      '} ${name.padEnd(28)} ${r.codes.padEnd(8)} ${r.forwarded ? 'forwarded safely' : 'stopped by nginx'}`.replace(
-        r.smuggled ? 'forwarded safely' : '\0',
-        'reached the backend unseen',
-      ),
-    );
+    const note = r.smuggled ? 'reached the backend unseen' : r.forwarded ? 'forwarded safely' : 'stopped by nginx';
+    console.log(`${r.smuggled ? 'SMUGGLED' : 'OK      '} ${name.padEnd(28)} ${r.codes.padEnd(8)} ${note}`);
   }
   handled = [];
   await send(
