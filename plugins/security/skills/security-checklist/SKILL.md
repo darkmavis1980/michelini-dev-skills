@@ -45,6 +45,7 @@ Say if the repo holds only a sample config: the live file can be different.
 | Proxy and backend that can disagree about where a request ends | `request-smuggling` |
 | Code scanning in CI | `bearer-ci-scan` |
 | Two-factor login for an app with its own passwords: add or review | `totp-two-factor` |
+| Google sign-in for an app with its own accounts: add or review | `google-sign-in` |
 | The live site, from the outside | `deployment-audit` |
 
 After several fixes, check that **only one layer sends headers for each URL**. Two CSP headers both apply.

@@ -18,6 +18,7 @@ What the scan can't decide. Skip the sections for parts the project doesn't have
 - [ ] JWT algorithm confusion: every `verify` call names the permitted algorithms (`algorithms: ['HS256']`), and tests send forged tokens: `alg: none`, a different key type, and another algorithm with the right secret
 - [ ] 2FA codes work once: the last accepted time step is stored and checked in the same conditional `UPDATE`; recovery codes are removed as they are checked (see `totp-two-factor`)
 - [ ] Wrong 2FA codes count towards a limit per account, and the right password alone doesn't reset it
+- [ ] Google or other social sign-in finds users by `sub`, links by email only when the provider is authoritative for the address, never replaces an existing link, and doesn't skip 2FA (see `google-sign-in`)
 - [ ] The same answer **and the same time** for "wrong password" and "no such user": an unknown email, or an account with no password, still runs one password check against a placeholder hash of the same cost. Test by counting the checks, not by measuring time
 - [ ] Secrets sent by a caller (webhook signatures, shared bearer secrets) are compared with `timingSafeEqual`, never `===`. Long random tokens looked up by their hash are fine
 - [ ] Admin routes check the role on the server, not only in the UI
