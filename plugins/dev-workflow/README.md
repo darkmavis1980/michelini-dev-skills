@@ -13,7 +13,7 @@ Development workflow skills, reusable agent-instruction snippets, an output styl
 
 ## Output style
 
-**Plain English**: the ELI5 + ASD-STE-100 communication style, with Claude Code's coding instructions kept (`keep-coding-instructions: true`). It is never forced on. Pick it per project with `/output-style` or `/config` → Output style, which saves to `.claude/settings.local.json`. To share it with the repo, set `"outputStyle": "dev-workflow:Plain English"` in `.claude/settings.json` (the value is case-sensitive). Only one output style is active at a time, and it applies to Claude Code only. For other agents, use the `communication-style` snippet in `AGENTS.md` instead.
+**Plain English**: the ASD-STE-100 communication style, with Claude Code's coding instructions kept (`keep-coding-instructions: true`). It is never forced on. Pick it per project with `/output-style` or `/config` → Output style, which saves to `.claude/settings.local.json`. To share it with the repo, set `"outputStyle": "dev-workflow:Plain English"` in `.claude/settings.json` (the value is case-sensitive). Only one output style is active at a time, and it applies to Claude Code only. For other agents, use the `communication-style` snippet in `AGENTS.md` instead.
 
 ## Requirements
 
