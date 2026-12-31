@@ -1,7 +1,7 @@
 {
   "name": "security",
-  "description": "Security hardening and review skills for web apps and servers: a general checklist that scans a repo and points to the right skill, Express hardening (helmet, rate limits, trust proxy), Next.js security headers / CSP, nginx SPA security headers / CSP, nginx rate limiting (with HTTP/2 Rapid Reset checks), a local HTTP request smuggling test for nginx in front of Node, an outside-in production deployment audit, Bearer SAST in GitHub Actions with tested suppressions and an audit of them, two-factor login with an authenticator app (TOTP, recovery codes, attempt limits) with tested TypeScript templates, and Google sign-in owned by the Express backend (safe account linking, invites, 2FA) with tested templates.",
-  "version": "0.7.0",
+  "description": "Security hardening and review skills for web apps and servers: a general checklist that scans a repo and points to the right skill, Express hardening (helmet, rate limits, trust proxy), Next.js security headers / CSP, nginx SPA security headers / CSP, nginx rate limiting (with HTTP/2 Rapid Reset checks), a local HTTP request smuggling test for nginx in front of Node, an outside-in production deployment audit, Bearer SAST in GitHub Actions with tested suppressions and an audit of them, two-factor login with an authenticator app (TOTP, recovery codes, attempt limits) with tested TypeScript templates, and Google sign-in owned by the Express backend (safe account linking, invites, 2FA) with tested templates. Also includes a hook that stops Claude from reading .env files.",
+  "version": "0.8.0",
   "author": {
     "name": "Alessio Michelini"
   },
