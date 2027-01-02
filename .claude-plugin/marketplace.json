@@ -43,7 +43,7 @@
       "name": "dev-workflow",
       "source": "./plugins/dev-workflow",
       "description": "Development workflow tools: mental-model architecture docs, step-by-step plans with review stops, versioned agent-instruction snippets for CLAUDE.md / AGENTS.md, a Plain English (ELI5 + ASD-STE-100) output style, and a 4-line status line (git, context and usage bars).",
-      "version": "0.3.1",
+      "version": "0.3.2",
       "category": "development",
       "keywords": [
         "development",
